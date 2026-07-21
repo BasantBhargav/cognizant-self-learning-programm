@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean Scope: SINGLETON (default) -->
+    <!-- Only one instance is created and shared across the application -->
+    <bean id="accountRepository" 
+          class="com.spring.exercise5.repository.AccountRepository" 
+          scope="singleton" />
+
+    <!-- Bean Scope: PROTOTYPE -->
+    <!-- A new instance is created each time the bean is requested -->
+    <bean id="paymentService" 
+          class="com.spring.exercise5.service.PaymentService" 
+          scope="prototype"
+          init-method="init"
+          destroy-method="destroy">
+        <property name="serviceId" value="PAY-SERVICE-001" />
+    </bean>
+
+</beans>

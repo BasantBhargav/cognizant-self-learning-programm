@@ -1,0 +1,15 @@
+com\junit\exercises\Exercise4_AAAPatternTest.class
+com\junit\exercises\AllTests.class
+com\junit\exercises\Exercise3_AssertionsTest.class
+com\junit\exercises\Exercise4_ExceptionThrowerTest.class
+com\junit\exercises\Mockito_Exercise5_MultipleReturns.class
+com\junit\exercises\Exercise3_OrderedTests.class
+com\junit\exercises\Mockito_Exercise4_HandlingVoidMethods.class
+com\junit\exercises\Mockito_Exercise1_MockingAndStubbing.class
+com\junit\exercises\Exercise5_PerformanceTesterTest.class
+com\junit\exercises\Exercise2_BasicJUnitTest.class
+com\junit\exercises\Mockito_Exercise3_ArgumentMatching.class
+com\junit\exercises\Exercise1_ParameterizedTest.class
+com\junit\exercises\Mockito_Exercise6_VerifyingInteractionOrder.class
+com\junit\exercises\Mockito_Exercise7_VoidMethodsWithExceptions.class
+com\junit\exercises\Mockito_Exercise2_VerifyingInteractions.class

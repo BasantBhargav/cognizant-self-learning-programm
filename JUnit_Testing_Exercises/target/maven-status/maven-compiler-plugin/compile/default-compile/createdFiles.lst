@@ -1,0 +1,12 @@
+com\junit\exercises\DataProcessor.class
+com\junit\exercises\WorkflowService.class
+com\junit\exercises\ExceptionService.class
+com\junit\exercises\EvenChecker.class
+com\junit\exercises\PerformanceTester.class
+com\junit\exercises\ExceptionThrower.class
+com\junit\exercises\ExternalApi.class
+com\junit\exercises\Calculator.class
+com\junit\exercises\MyService.class
+com\junit\exercises\NotificationService.class
+com\junit\exercises\UserRepository.class
+com\junit\exercises\StringUtility.class

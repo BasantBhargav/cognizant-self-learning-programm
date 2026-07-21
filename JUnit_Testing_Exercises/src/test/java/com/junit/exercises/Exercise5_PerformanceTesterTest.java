@@ -65,10 +65,10 @@ public class Exercise5_PerformanceTesterTest {
   public void testSlowTaskFailsWithShorterTimeout() {
     // ARRANGE
 
-    // ACT & ASSERT - assertTimeoutPreemptively will throw TimeoutException
+    // ACT & ASSERT - assertTimeoutPreemptively will throw AssertionFailedError
     // since task takes 5 seconds but we only allow 2 seconds
     assertThrows(
-        Exception.class,
+        org.opentest4j.AssertionFailedError.class,
         () -> assertTimeoutPreemptively(
             java.time.Duration.ofSeconds(2),
             () -> performanceTester.performSlowTask()));

@@ -6,13 +6,20 @@ This project contains comprehensive JUnit testing exercises covering fundamental
 
 ```
 JUnit_Testing_Exercises/
-├── pom.xml                                              # Maven configuration with JUnit dependencies
+├── pom.xml                                              # Maven configuration with JUnit and Mockito dependencies
 ├── src/main/java/com/junit/exercises/                   # Source code (Classes to be tested)
 │   ├── Calculator.java                                  # Simple calculator for Exercise 2
 │   ├── StringUtility.java                               # String utility for Exercise 4
 │   ├── EvenChecker.java                                 # Even/Odd checker for Exercise 1 (Advanced)
 │   ├── ExceptionThrower.java                            # Exception throwing for Exercise 4 (Advanced)
-│   └── PerformanceTester.java                           # Performance testing for Exercise 5 (Advanced)
+│   ├── PerformanceTester.java                           # Performance testing for Exercise 5 (Advanced)
+│   ├── ExternalApi.java                                 # External API interface (Mockito)
+│   ├── MyService.java                                   # Service for Mockito 1 & 2
+│   ├── UserRepository.java                              # Repository for Mockito 3
+│   ├── NotificationService.java                         # Service for Mockito 4
+│   ├── DataProcessor.java                               # Service for Mockito 5
+│   ├── WorkflowService.java                             # Service for Mockito 6
+│   └── ExceptionService.java                            # Service for Mockito 7
 └── src/test/java/com/junit/exercises/                   # Test code
     ├── Exercise2_BasicJUnitTest.java                    # Basic JUnit tests
     ├── Exercise3_AssertionsTest.java                    # Different assertions
@@ -21,7 +28,14 @@ JUnit_Testing_Exercises/
     ├── Exercise3_OrderedTests.java                      # Test method ordering (Advanced)
     ├── Exercise4_ExceptionThrowerTest.java              # Exception testing (Advanced)
     ├── Exercise5_PerformanceTesterTest.java             # Timeout & Performance testing (Advanced)
-    └── AllTests.java                                    # Test suite combining all tests
+    ├── AllTests.java                                    # Test suite combining all tests
+    ├── Mockito_Exercise1_MockingAndStubbing.java        # Mockito basics
+    ├── Mockito_Exercise2_VerifyingInteractions.java     # Mockito verification
+    ├── Mockito_Exercise3_ArgumentMatching.java          # Mockito argument matchers
+    ├── Mockito_Exercise4_HandlingVoidMethods.java       # Mockito void methods
+    ├── Mockito_Exercise5_MultipleReturns.java           # Mockito multiple returns
+    ├── Mockito_Exercise6_VerifyingInteractionOrder.java # Mockito order verification
+    └── Mockito_Exercise7_VoidMethodsWithExceptions.java # Mockito exception handling
 ```
 
 ## Exercises Overview
@@ -177,6 +191,9 @@ The project uses:
   - junit-jupiter-engine - Engine for running tests
   - junit-jupiter-params - Support for parameterized tests
 - **JUnit Platform 1.9.2** - Foundation for JUnit 5 test suites
+- **Mockito 5.3.1** - Mocking framework
+  - mockito-core - Core mocking functionality
+  - mockito-junit-jupiter - Integration with JUnit 5
 
 ## Best Practices Demonstrated
 
@@ -512,12 +529,197 @@ Basic Exercises (Exercises 1-4)
 ├── Exercise 3: Assertions in JUnit
 └── Exercise 4: AAA Pattern with Setup/Teardown
 
-Advanced Exercises (Exercises 1-5)
+Advanced JUnit Exercises (Exercises 1-5)
 ├── Exercise 1 (Advanced): Parameterized Tests
 ├── Exercise 2 (Advanced): Test Suites and Categories
 ├── Exercise 3 (Advanced): Test Execution Order
 ├── Exercise 4 (Advanced): Exception Testing
 └── Exercise 5 (Advanced): Timeout and Performance Testing
+
+Mockito Exercises (7 Exercises)
+├── Mockito Exercise 1: Mocking and Stubbing
+├── Mockito Exercise 2: Verifying Interactions
+├── Mockito Exercise 3: Argument Matching
+├── Mockito Exercise 4: Handling Void Methods
+├── Mockito Exercise 5: Multiple Returns
+├── Mockito Exercise 6: Verifying Interaction Order
+└── Mockito Exercise 7: Void Methods with Exceptions
+```
+
+---
+
+## 🎓 Mockito Exercises Overview
+
+### Mockito Exercise 1: Mocking and Stubbing
+
+**Objective**: Create mock objects and stub methods to return predefined values.
+
+**Test Class**: `Mockito_Exercise1_MockingAndStubbing.java`
+
+**Key Concepts**:
+
+- `Mockito.mock()`: Creates a mock object
+- `when().thenReturn()`: Stubs a method to return a predefined value
+- Mock isolation from real implementations
+- Stubbing multiple methods
+
+**Example**:
+
+```java
+ExternalApi mockApi = Mockito.mock(ExternalApi.class);
+when(mockApi.getData()).thenReturn("Mock Data");
+MyService service = new MyService(mockApi);
+assertEquals("Mock Data", service.fetchData());
+```
+
+---
+
+### Mockito Exercise 2: Verifying Interactions
+
+**Objective**: Ensure that methods are called on the mock with proper verification.
+
+**Test Class**: `Mockito_Exercise2_VerifyingInteractions.java`
+
+**Key Concepts**:
+
+- `verify()`: Verify a method was called
+- `verify(mock, times(n))`: Verify call count
+- `never()`, `atLeastOnce()`, `atLeast()`, `atMost()`: Call frequency matchers
+
+---
+
+### Mockito Exercise 3: Argument Matching
+
+**Objective**: Verify that methods are called with specific or matching arguments.
+
+**Test Class**: `Mockito_Exercise3_ArgumentMatching.java`
+
+**Key Concepts**:
+
+- `ArgumentMatchers`: `eq()`, `anyInt()`, `anyString()`, `any()`
+- Flexible argument matching
+- Combining matchers with verification
+
+---
+
+### Mockito Exercise 4: Handling Void Methods
+
+**Objective**: Test void methods using `doNothing()` and verification.
+
+**Test Class**: `Mockito_Exercise4_HandlingVoidMethods.java`
+
+**Key Concepts**:
+
+- `doNothing()`: Explicit void method configuration
+- Verifying void method calls
+- Void methods return nothing but can be verified
+
+---
+
+### Mockito Exercise 5: Multiple Returns
+
+**Objective**: Stub methods to return different values on consecutive calls.
+
+**Test Class**: `Mockito_Exercise5_MultipleReturns.java`
+
+**Key Concepts**:
+
+- `thenReturn(v1).thenReturn(v2)...`: Multiple return values
+- Different returns on consecutive calls
+- Simulating state changes
+
+---
+
+### Mockito Exercise 6: Verifying Interaction Order
+
+**Objective**: Ensure that methods are called in a specific order.
+
+**Test Class**: `Mockito_Exercise6_VerifyingInteractionOrder.java`
+
+**Key Concepts**:
+
+- `InOrder`: Verify the order of interactions
+- `Mockito.inOrder(mock)`: Create an InOrder verifier
+- Sequence validation
+
+---
+
+### Mockito Exercise 7: Exception Handling
+
+**Objective**: Test void methods that throw exceptions using `doThrow()`.
+
+**Test Class**: `Mockito_Exercise7_VoidMethodsWithExceptions.java`
+
+**Key Concepts**:
+
+- `doThrow()`: Make void methods throw exceptions
+- Exception handling in services
+- Verification with exception throwing
+
+---
+
+## Running Mockito Tests
+
+```bash
+# Run all Mockito exercises
+mvn test
+
+# Run specific Mockito exercise
+mvn test -Dtest=Mockito_Exercise1_MockingAndStubbing
+mvn test -Dtest=Mockito_Exercise2_VerifyingInteractions
+mvn test -Dtest=Mockito_Exercise3_ArgumentMatching
+mvn test -Dtest=Mockito_Exercise4_HandlingVoidMethods
+mvn test -Dtest=Mockito_Exercise5_MultipleReturns
+mvn test -Dtest=Mockito_Exercise6_VerifyingInteractionOrder
+mvn test -Dtest=Mockito_Exercise7_VoidMethodsWithExceptions
+```
+
+---
+
+## Quick Mockito Reference
+
+### Creating Mocks
+
+```java
+MyClass mock = Mockito.mock(MyClass.class);
+MyClass mock = mock(MyClass.class);  // with static import
+```
+
+### Stubbing
+
+```java
+when(mock.method()).thenReturn(value);
+when(mock.method(arg)).thenReturn(value);
+when(mock.method()).thenThrow(exception);
+```
+
+### Void Methods
+
+```java
+doNothing().when(mock).voidMethod();
+doThrow(exception).when(mock).voidMethod();
+```
+
+### Verification
+
+```java
+verify(mock).method();
+verify(mock, times(n)).method();
+verify(mock, never()).method();
+verify(mock, atLeastOnce()).method();
+
+InOrder inOrder = inOrder(mock);
+inOrder.verify(mock).method1();
+inOrder.verify(mock).method2();
+```
+
+### Argument Matchers
+
+```java
+eq(value)     // Exact match
+anyInt()      // Any integer
+anyString()   // Any string
+any()         // Any object
 ```
 
 ---
@@ -527,13 +729,15 @@ Advanced Exercises (Exercises 1-5)
 After completing these exercises, explore:
 
 - Test-Driven Development (TDD) with parameterized tests
-- Mocking and Stubbing with Mockito
+- Advanced Mockito patterns (ArgumentCaptor, spy())
 - Integration Testing with TestContainers
 - Test Coverage Analysis with JaCoCo
 - Spring Boot Testing Framework
+- BDD Testing with Cucumber
 
 ---
 
-**Author**: JUnit Learning Program  
+**Author**: JUnit & Mockito Learning Program  
 **Created**: 2026  
-**Java Version**: 11+
+**Java Version**: 11+  
+**Framework Versions**: JUnit 5.9.2, Mockito 5.3.1

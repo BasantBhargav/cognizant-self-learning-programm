@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Exercise 1: Configure Application Context -->
+    <!-- Define beans for the library management application -->
+
+    <!-- BookRepository bean definition -->
+    <!-- This bean manages the data layer -->
+    <bean id="bookRepository" class="com.spring.exercise1.repository.BookRepository" />
+
+    <!-- BookService bean definition with constructor injection -->
+    <!-- This bean handles business logic -->
+    <bean id="bookService" class="com.spring.exercise1.service.BookService">
+        <constructor-arg ref="bookRepository" />
+    </bean>
+
+</beans>

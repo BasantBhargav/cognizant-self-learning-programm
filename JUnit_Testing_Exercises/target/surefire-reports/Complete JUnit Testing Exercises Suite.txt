@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: Complete JUnit Testing Exercises Suite
+-------------------------------------------------------------------------------
+Tests run: 52, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.222 s - in Complete JUnit Testing Exercises Suite
